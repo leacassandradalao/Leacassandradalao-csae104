@@ -28,39 +28,39 @@
             <h2>Latest Notices</h2>
 
             <article class="notice">
-                <h2>Library hours extended</h2>
+            <h2>Enrollement Period</h2>
                 <p class="meta">
-                    <time datetime="2026-10-12">12 October 2026</time>
+                    <time datetime="2026-10-15">15 October 2026</time>
+                    · <span class="tag">Announcement</span>
+                </p>
+                <p>students are reminded to complete their enrollment requirements before the deadline.</p>
+            </article>
+
+            <article class="notice">
+                <h2>Midterm Examinations</h2>
+                <p class="meta">
+                    <time datetime="2026-11-20">20 December 2026</time>
                     · <span class="tag">Academic</span>
                 </p>
-                <p>The library stays open until 9 PM during midterm week.</p>
+                <p>Students are encouraged to review their lessons and prepare for the upcoming midterm examinations.</p>
             </article>
 
             <article class="notice">
-                <h2>Programming Competition</h2>
+                <h2>School Foundation Day</h2>
                 <p class="meta">
-                    <time datetime="2026-11-25">25 November 2026</time>
-                    · <span class="tag">Event</span>
+                    <time datetime="2026-11-28">28 January 2026</time>
+                    · <span class="tag">School Event</span>
                 </p>
-                <p>Students are invited to join the upcoming programming competition.</p>
-            </article>
-
-            <article class="notice">
-                <h2>Campus Clean-Up Drive</h2>
-                <p class="meta">
-                    <time datetime="2026-11-28">28 November 2026</time>
-                    · <span class="tag">General</span>
-                </p>
-                <p>Everyone is encouraged to participate in keeping our campus clean.</p>
+                <p>Join us in celebrating our school's foundation day!</p>
             </article>
         </section>
 
         <section>
             <h2>Notice Categories</h2>
             <ul>
+                <li>Announcement</li>
                 <li>Academic</li>
-                <li>Event</li>
-                <li>General</li>
+                <li>School Event</li>
             </ul>
         </section>
 
@@ -77,12 +77,12 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Enrolment ends</td>
+                        <td>Midterm Examinations</td>
                         <td>20 January</td>
                     </tr>
                     <tr>
-                        <td>Programming contest registration</td>
-                        <td>25 January</td>
+                        <td>Enrollment ends</td>
+                        <td>20 December</td>
                     </tr>
                     <tr>
                         <td>Project submission</td>
@@ -106,29 +106,29 @@
                 <p>
                     <label for="category">Category</label><br>
                     <select id="category" name="category">
+                        <option value="announcement">Announcement</option>
                         <option value="academic">Academic</option>
-                        <option value="event">Event</option>
-                        <option value="general">General</option>
+                        <option value="event">SchoolEvent</option>
                     </select>
                 </p>
 
                 <p>
-                    <label for="date">Date</label><br>
-                    <input type="date" id="date" name="date">
+                    <label for="date">AnnouncementDate</label><br>
+                    <input type="date" id="date" name="date" required>
                 </p>
 
                 <p>
-                    <label for="message">Message</label><br>
+                    <label for="message">Announcement Details</label><br>
                     <textarea id="message" name="message"
-                    rows="4" required></textarea>
+                    rows="4" placeholder="Enter announcement details here..."></textarea>
                 </p>
 
                 <p>
-                    <label for="email">Your email</label><br>
-                    <input type="email" id="email" name="email" required>
+                    <label for="email">School EmailAddress</label><br>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email address" required>
                 </p>
 
-                <button type="submit">Post notice</button>
+                <button type="submit">Publish Announcement</button>
 
             </form>
         </section>
