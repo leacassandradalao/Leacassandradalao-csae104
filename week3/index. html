@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School Notices</title>
+<style>
+/* General Design */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Header - Flexbox Layout */
+header {
+    background-color: #173b70;
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+/* Navigation */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+/* Main Content - Named Area Grid (Mobile-first) */
+main {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "notices"
+        "deadlines"
+        "submit";
+    gap: 30px;
+}
+
+#notices {
+    grid-area: notices;
+}
+
+#deadlines {
+    grid-area: deadlines;
+}
+
+#submit {
+    grid-area: submit;
+}
+
+h2 {
+    color: #173b70;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* Notices Grid - 1 column on mobile */
+.notices-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+/* Notice Cards */
+.notice {
+    background-color: white;
+    padding: 20px;
+    border-top: 4px solid #173b70;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin: 0;
+}
+
+.notice h3 {
+    margin: 0 0 8px 0;
+    color: #173b70;
+    font-size: 18px;
+}
+
+.meta {
+    color: #666;
+    font-size: 13px;
+    margin: 0 0 12px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.tag {
+    background-color: #dbeafe;
+    color: #173b70;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.notice p:last-child {
+    margin-bottom: 0;
+}
+
+/* Aside / Deadlines Sidebar */
+aside {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    align-self: start;
+}
+
+aside h3 {
+    color: #173b70;
+    font-size: 16px;
+    margin: 0 0 8px 0;
+}
+
+.categories-list {
+    padding-left: 20px;
+    margin: 0 0 20px 0;
+    font-size: 14px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    font-size: 14px;
+}
+
+caption {
+    font-size: 15px;
+    font-weight: bold;
+    color: #173b70;
+    padding-bottom: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #e8eef5;
+    color: #173b70;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+tr:nth-child(even) {
+    background-color: #f9fbfd;
+}
+
+/* Form */
+form {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    max-width: 700px;
+}
+
+form p {
+    margin: 0 0 15px 0;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #173b70;
+    outline: none;
+}
+
+/* Button */
+button {
+    background-color: #173b70;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #24569a;
+}
+
+/* Footer */
+footer {
+    background-color: #173b70;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+/* Tablet Layout (768px and up) */
+@media screen and (min-width: 768px) {
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 20px 40px;
+    }
+
+    .notices-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Laptop / Desktop Layout (1024px and up) */
+@media screen and (min-width: 1024px) {
+    main {
+        grid-template-columns: 3fr 1fr;
+        grid-template-areas:
+            "notices deadlines"
+            "submit submit";
+        align-items: start;
+    }
+
+    .notices-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>School Notices</h1>
+    <nav aria-label="Main">
+        <ul>
+            <li><a href="#notices">Notices</a></li>
+            <li><a href="#deadlines">Deadlines</a></li>
+            <li><a href="#submit">Post a notice</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section id="notices">
+        <h2>Latest Notices</h2>
+        <div class="notices-grid">
+            <article class="notice">
+                <h3>Enrollment Period</h3>
+                <p class="meta">
+                    <time datetime="2026-10-15">15 October 2026</time>
+                    <span class="tag">Announcement</span>
+                </p>
+                <p>Students are reminded to complete their enrollment requirements before the deadline.</p>
+            </article>
+
+            <article class="notice">
+                <h3>Midterm Examinations</h3>
+                <p class="meta">
+                    <time datetime="2026-12-20">20 December 2026</time>
+                    <span class="tag">Academic</span>
+                </p>
+                <p>Students are encouraged to review their lessons and prepare for the upcoming midterm examinations.</p>
+            </article>
+
+            <article class="notice">
+                <h3>Project Submission</h3>
+                <p class="meta">
+                    <time datetime="2027-01-30">30 January 2027</time>
+                    <span class="tag">School Event</span>
+                </p>
+                <p>All final projects must be submitted to your respective subject teachers on or before the due date.</p>
+            </article>
+        </div>
+    </section>
+
+    <aside id="deadlines">
+        <h2>Upcoming Deadlines</h2>
+        <h3>Categories</h3>
+        <ul class="categories-list">
+            <li>Announcement</li>
+            <li>Academic</li>
+            <li>School Event</li>
+        </ul>
+
+        <table>
+            <caption>Deadlines this month</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Activity</th>
+                    <th scope="col">Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Midterm Examinations</td>
+                    <td>20 December</td>
+                </tr>
+                <tr>
+                    <td>Enrollment Ends</td>
+                    <td>25 January</td>
+                </tr>
+                <tr>
+                    <td>Project submission</td>
+                    <td>30 January</td>
+                </tr>
+            </tbody>
+        </table>
+    </aside>
+
+    <section id="submit">
+        <h2>Post a Notice</h2>
+        <form action="#" method="post">
+            <p>
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" required maxlength="100">
+            </p>
+            <p>
+                <label for="category">Category</label>
+                <select id="category" name="category">
+                    <option value="Announcement">Announcement</option>
+                    <option value="Academic">Academic</option>
+                    <option value="School Event">School Event</option>
+                </select>
+            </p>
+            <p>
+                <label for="date">Announcement Date</label>
+                <input type="date" id="date" name="date" required>
+            </p>
+            <p>
+                <label for="message">Announcement Details</label>
+                <textarea id="message" name="message" rows="4" placeholder="Enter announcement details here..." required></textarea>
+            </p>
+            <p>
+                <label for="email">School Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="Enter your school email address">
+            </p>
+            <button type="submit">Post notice</button>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>Don Eufemio F Eriguel Memorial National High School</p>
+</footer>
+
+</body>
+</html>
