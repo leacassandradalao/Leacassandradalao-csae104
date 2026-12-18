@@ -1,0 +1,350 @@
+/* =========================
+   GENERAL DESIGN
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef3fb;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    background-color: #204f89;
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    padding: 0;
+    margin: 0;
+}
+
+nav li {
+    display: inline-block;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.page-title {
+    margin-bottom: 25px;
+}
+
+.page-title h2 {
+    color: #204f89;
+    margin-bottom: 5px;
+}
+
+.page-title p {
+    color: #666;
+    margin-top: 0;
+}
+
+/* =========================
+   MAIN CONTENT LAYOUT
+========================= */
+
+.content-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+section h2 {
+    color: #204f89;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   NOTICE CARDS
+========================= */
+
+.notice-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.notice {
+    background-color: white;
+    padding: 18px;
+    border: 1px solid #e0e5ec;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
+}
+
+.notice:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+}
+
+.notice h3 {
+    color: #333;
+    font-size: 17px;
+    margin-top: 0;
+}
+
+.meta {
+    color: gray;
+    font-size: 13px;
+}
+
+.tag {
+    background-color: #dbeafe;
+    color: #204f89;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.sidebar h2 {
+    margin-top: 0;
+    font-size: 21px;
+}
+
+.sidebar h3 {
+    font-size: 16px;
+    color: #204f89;
+}
+
+.sidebar ul {
+    padding-left: 20px;
+}
+
+.sidebar li {
+    margin-bottom: 8px;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 15px;
+}
+
+caption {
+    font-size: 18px;
+    font-weight: bold;
+    color: #204f89;
+    padding: 10px;
+}
+
+th {
+    background-color: #204f89;
+    color: white;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f6fc;
+}
+
+/* =========================
+   FORM
+========================= */
+
+form {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+label {
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #204f89;
+    outline: none;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+    background-color: #204f89;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #3268a5;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background-color: #204f89;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media screen and (max-width: 900px) {
+
+    .content-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .notice-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media screen and (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+        padding: 20px 15px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    main {
+        padding: 15px;
+        margin: 15px auto;
+    }
+
+    .notice-container {
+        grid-template-columns: 1fr;
+    }
+
+    .content-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        width: 100%;  
+    }
+
+    th,
+    td {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    form {
+        padding: 15px;
+    }
+
+}
